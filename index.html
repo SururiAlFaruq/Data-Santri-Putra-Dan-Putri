@@ -180,9 +180,9 @@
       background: rgba(255, 255, 255, 0.08);
       color: var(--gold-champagne);
       border: 1px solid rgba(229, 200, 120, 0.45);
-      padding: 7px 10px;
+      padding: 6px 9px;
       border-radius: 10px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       transition: 0.15s;
@@ -370,7 +370,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       gap: 8px;
       flex-wrap: wrap;
       background: var(--ivory-card);
@@ -433,6 +433,35 @@
       font-weight: 500;
     }
 
+    /* Rekap Progres Dashboard */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .summary-pill {
+      background: var(--ivory-card);
+      border: 1px solid var(--taupe-border);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .summary-pill strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--emerald-obsidian);
+    }
+    .summary-pill span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     /* Gender Cards */
     .gender-grid {
       display: grid;
@@ -490,7 +519,7 @@
 
     /* Quick Action Bar */
     .action-strip {
-      margin-top: 16px;
+      margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -543,6 +572,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 4px;
     }
 
     .kk-badge {
@@ -552,15 +582,44 @@
       padding: 2px 8px;
       border-radius: 99px;
       font-weight: 700;
-      font-size: 11px;
+      font-size: 10.5px;
     }
 
-    /* Student List */
+    /* Filter Chips */
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filter-chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--taupe-border);
+      background: var(--ivory-card);
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .chip.active {
+      background: var(--emerald-deep);
+      color: var(--gold-champagne);
+      border-color: var(--gold);
+    }
+
+    /* Student List & Avatar */
     .student-list { display: flex; flex-direction: column; gap: 10px; }
 
     .student-item {
       background: var(--ivory-card);
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       border: 1px solid var(--taupe-border);
@@ -577,11 +636,44 @@
     .student-item.item-lulus { border-left-color: var(--gold); }
     .student-item:hover { border-color: var(--gold); background: #FCFBF7; }
 
-    .student-name { font-size: 14.5px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-    .student-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .student-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
 
-    .doc-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-    .pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .student-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--gold-champagne);
+      background: var(--pa-grad);
+      border: 2px solid var(--gold-champagne);
+      overflow: hidden;
+      object-fit: cover;
+    }
+    .student-avatar.avatar-pi { background: var(--pi-grad); }
+    .student-avatar.avatar-lulus { background: linear-gradient(145deg, #B5891E, #785D16); }
+    .student-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .student-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .student-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+    .doc-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    .pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
     .pill-ok { background: var(--success-light); color: var(--success); border: 1px solid #BBF7D0; }
     .pill-no { background: #F4F1EA; color: var(--muted); }
     .pill-extra { background: var(--gold-soft); color: #785D16; border: 1px solid rgba(197, 155, 39, 0.45); }
@@ -626,10 +718,10 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--taupe-border);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .close-btn {
@@ -643,6 +735,40 @@
       cursor: pointer;
       color: var(--emerald-obsidian);
       flex-shrink: 0;
+    }
+
+    /* Foto Profil Card di Modal */
+    .profile-photo-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #FAF8F3;
+      border: 1px solid var(--taupe-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .profile-photo-preview {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      flex-shrink: 0;
+      background: var(--pa-grad);
+      color: var(--gold-champagne);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .profile-photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .doc-card {
@@ -675,6 +801,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      cursor: pointer;
     }
 
     .extra-item {
@@ -687,6 +814,29 @@
       border-radius: 10px;
       margin-bottom: 8px;
       gap: 8px;
+    }
+
+    /* Lightbox Foto */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 12, 10, 0.92);
+      z-index: 110;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 14px;
+    }
+    .lightbox-backdrop.open { display: flex; }
+    .lightbox-backdrop img {
+      max-width: 100%;
+      max-height: 75vh;
+      border-radius: 14px;
+      border: 2px solid var(--gold-champagne);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      object-fit: contain;
     }
 
     /* Log Item */
@@ -822,6 +972,13 @@
   <!-- Toast -->
   <div id="toast" class="toast"></div>
 
+  <!-- Lightbox Pratinjau Foto -->
+  <div id="photoLightbox" class="lightbox-backdrop" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Foto Santri" onclick="event.stopPropagation()" />
+    <div id="lightboxCaption" style="color:var(--gold-champagne); font-weight:700; font-size:14px; text-align:center;"></div>
+    <button class="btn btn-gold btn-sm" onclick="closeLightbox()">Tutup Pratinjau</button>
+  </div>
+
   <!-- VIEW 1: LOGIN -->
   <div id="loginView" class="login-wrap">
     <div class="login-shell">
@@ -895,7 +1052,8 @@
             <p id="topSubtitle">PP Ar Rohman Tegalrejo</p>
             <div class="operator-badge">👤 <span id="activeOperatorLabel">Pengurus</span></div>
           </div>
-          <div style="display:flex; gap:5px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end;">
+          <div style="display:flex; gap:4px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end;">
+            <button class="btn-ghost" onclick="openChangePinModal()" title="Ubah Sandi (Khusus Admin)">🔑 Sandi</button>
             <button class="btn-ghost" onclick="openLogModal()">📋 Log</button>
             <button class="btn-ghost" onclick="refreshData()">Sinkron</button>
             <button class="btn-ghost" onclick="logout()">Keluar</button>
@@ -926,7 +1084,7 @@
           <div class="mahfudzot-arab">خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ</div>
           <div class="mahfudzot-latin">Khoirun naasi anfa'uhum linnaas</div>
           <div class="mahfudzot-arti">"Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya."</div>
-          <div class="hero-sub">Database Arsip KK, Surat Pernyataan &amp; Formulir Santri Mukim</div>
+          <div class="hero-sub">Database Arsip Foto, KK, Surat Pernyataan &amp; Formulir Santri Mukim</div>
         </div>
 
         <div class="section-title">1. Pilih Kategori Santri</div>
@@ -941,6 +1099,14 @@
             <h3>Santri Putri</h3>
             <p id="countPutri">0 Santri Mukim</p>
           </div>
+        </div>
+
+        <!-- Rekap Ringkas Dashboard -->
+        <div class="summary-strip">
+          <div class="summary-pill"><strong id="sumFoto">0/0</strong><span>Foto</span></div>
+          <div class="summary-pill"><strong id="sumKK">0/0</strong><span>KK</span></div>
+          <div class="summary-pill"><strong id="sumSP">0/0</strong><span>SP</span></div>
+          <div class="summary-pill"><strong id="sumForm">0/0</strong><span>Form</span></div>
         </div>
 
         <div class="action-strip">
@@ -969,6 +1135,16 @@
           <button class="back-btn" id="backFromStudentsBtn" onclick="goBackFromStudents()">← Kembali ke Daftar Kelas</button>
           <span id="studentListCount" style="font-size:13px; color:#785D16; font-weight:800;"></span>
         </div>
+
+        <!-- Filter Kelengkapan Berkas -->
+        <div class="filter-chips" id="docFilterChips">
+          <button class="chip active" data-filter="all" onclick="setDocFilter('all')">Semua</button>
+          <button class="chip" data-filter="no_foto" onclick="setDocFilter('no_foto')">Belum Foto</button>
+          <button class="chip" data-filter="no_kk" onclick="setDocFilter('no_kk')">Belum KK</button>
+          <button class="chip" data-filter="no_sp_form" onclick="setDocFilter('no_sp_form')">Belum SP/Form</button>
+          <button class="chip" data-filter="complete" onclick="setDocFilter('complete')">Lengkap</button>
+        </div>
+
         <div class="section-title" id="studentSectionTitle">Daftar Santri</div>
         <div class="student-list" id="studentList"></div>
       </div>
@@ -980,7 +1156,7 @@
     </footer>
   </div>
 
-  <!-- MODAL DETAIL, EDIT & UPLOAD DOKUMEN SANTRI -->
+  <!-- MODAL DETAIL, FOTO, EDIT & UPLOAD DOKUMEN SANTRI -->
   <div id="studentModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'studentModal')">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -989,10 +1165,13 @@
           <p id="modalStudentMeta" style="font-size:12.5px; color:#785D16; font-weight:700;">Putra &bull; Kelas</p>
         </div>
         <div style="display:flex; gap:6px; align-items:center;">
-          <button class="btn btn-outline btn-sm" onclick="toggleEditStudentBox()">✏️ Edit Data</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleEditStudentBox()">✏️ Edit</button>
           <button class="close-btn" onclick="closeModal('studentModal')">✕</button>
         </div>
       </div>
+
+      <!-- KARTU FOTO PROFIL SANTRI -->
+      <div class="profile-photo-box" id="profilePhotoBox"></div>
 
       <!-- FORM EDIT NAMA / KATEGORI / KELAS / LULUS -->
       <div id="editStudentBox" class="doc-card hidden" style="background:var(--gold-soft); border-color:var(--gold);">
@@ -1047,8 +1226,8 @@
         </div>
       </div>
 
-      <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--taupe-border); display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-size:12px; color:var(--muted);">Santri tidak mukim / pindah?</span>
+      <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--taupe-border); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span style="font-size:12px; color:var(--muted);">Santri pindah / hapus? <small>(Wajib Admin)</small></span>
         <button class="btn btn-danger btn-sm" onclick="confirmDeleteStudent()">Hapus Data Santri</button>
       </div>
     </div>
@@ -1152,13 +1331,37 @@
     </div>
   </div>
 
+  <!-- MODAL UBAH SANDI (KHUSUS ADMIN) -->
+  <div id="changePinModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'changePinModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size:17px; color:var(--emerald-obsidian);">🔑 Ubah Sandi Pengurus</h3>
+          <p style="font-size:12px; color:var(--muted);">Sandi baru otomatis berlaku di semua HP pengurus</p>
+        </div>
+        <button class="close-btn" onclick="closeModal('changePinModal')">✕</button>
+      </div>
+      <form id="changePinForm" style="display:flex; flex-direction:column; gap:12px;">
+        <div>
+          <label style="font-size:12px; font-weight:700; color:var(--emerald-obsidian); display:block; margin-bottom:4px;">Sandi Master Admin (Khusus Kamu)</label>
+          <input type="password" id="inputAdminPin" placeholder="Masukkan sandi master admin..." required autocomplete="off" />
+        </div>
+        <div>
+          <label style="font-size:12px; font-weight:700; color:var(--emerald-obsidian); display:block; margin-bottom:4px;">Sandi Akses Pengurus Baru (Min. 4 karakter)</label>
+          <input type="password" id="inputNewPin" placeholder="Masukkan sandi baru..." required autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-gold">Simpan Sandi Baru</button>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL RIWAYAT LOG AKTIVITAS -->
   <div id="logModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'logModal')">
     <div class="modal-sheet">
       <div class="modal-header">
         <div>
           <h3 style="font-size:17px; color:var(--emerald-obsidian);">📋 Riwayat Log Aktivitas</h3>
-          <p style="font-size:12px; color:var(--muted);">50 aktivitas terbaru oleh pengurus (tersimpan di Google Sheets)</p>
+          <p style="font-size:12px; color:var(--muted);">100 aktivitas terbaru oleh pengurus (tersimpan di Google Sheets)</p>
         </div>
         <button class="close-btn" onclick="closeModal('logModal')">✕</button>
       </div>
@@ -1179,7 +1382,8 @@
       selectedGender: null,
       selectedClass: null,
       activeStudentId: null,
-      isSearching: false
+      isSearching: false,
+      docFilter: 'all'
     };
 
     if ('serviceWorker' in navigator) {
@@ -1237,15 +1441,28 @@
       fetchStudents(pin, false);
     });
 
+    function handleInvalidPin(msg) {
+      sessionStorage.removeItem('santri_pin');
+      state.pin = '';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+      showToast(msg || 'Sandi telah diubah oleh admin, silakan login ulang.');
+    }
+
     async function fetchStudents(pin, silentInit = false) {
       showLoader('Memuat data santri...');
       try {
         const res = await fetch(`${API_URL}?pin=${encodeURIComponent(pin)}`);
         const data = await res.json();
         if (!data.ok) {
-          sessionStorage.removeItem('santri_pin');
-          state.pin = '';
-          if (!silentInit) showToast(data.error || 'Sandi salah');
+          if (data.code === 'INVALID_PIN') {
+            handleInvalidPin(data.error);
+          } else {
+            sessionStorage.removeItem('santri_pin');
+            state.pin = '';
+            if (!silentInit) showToast(data.error || 'Sandi salah');
+          }
           hideLoader();
           return;
         }
@@ -1283,20 +1500,35 @@
       state.selectedClass = null;
       state.activeStudentId = null;
       state.isSearching = false;
+      state.docFilter = 'all';
       document.getElementById('pinInput').value = '';
       document.getElementById('appView').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
     }
 
     function updateDashboardCounts() {
+      const total = state.students.length;
       const pa = state.students.filter(s => s.Jenis_Kelamin === 'Putra').length;
       const pi = state.students.filter(s => s.Jenis_Kelamin === 'Putri').length;
       document.getElementById('countPutra').textContent = `${pa} Santri Mukim`;
       document.getElementById('countPutri').textContent = `${pi} Santri Mukim`;
+
+      const fotoDone = state.students.filter(s => s.Link_Foto).length;
+      const kkDone = state.students.filter(s => s.Link_KK).length;
+      const spDone = state.students.filter(s => s.Link_SP).length;
+      const formDone = state.students.filter(s => s.Link_Formulir).length;
+
+      document.getElementById('sumFoto').textContent = `${fotoDone}/${total}`;
+      document.getElementById('sumKK').textContent = `${kkDone}/${total}`;
+      document.getElementById('sumSP').textContent = `${spDone}/${total}`;
+      document.getElementById('sumForm').textContent = `${formDone}/${total}`;
     }
 
     function renderCurrentView() {
-      if (state.isSearching) return;
+      if (state.isSearching) {
+        handleSearch(document.getElementById('globalSearch').value);
+        return;
+      }
       document.getElementById('stepGender').classList.add('hidden');
       document.getElementById('stepClass').classList.add('hidden');
       document.getElementById('stepStudents').classList.add('hidden');
@@ -1334,6 +1566,8 @@
 
     function selectClass(kelas) {
       state.selectedClass = kelas;
+      state.docFilter = 'all';
+      updateFilterChipUI();
       renderCurrentView();
     }
 
@@ -1346,6 +1580,28 @@
       }
       state.selectedClass = null;
       renderCurrentView();
+    }
+
+    function setDocFilter(filter) {
+      state.docFilter = filter;
+      updateFilterChipUI();
+      renderCurrentView();
+    }
+
+    function updateFilterChipUI() {
+      document.querySelectorAll('#docFilterChips .chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === state.docFilter);
+      });
+    }
+
+    function applyDocFilter(list) {
+      switch (state.docFilter) {
+        case 'no_foto': return list.filter(s => !s.Link_Foto);
+        case 'no_kk': return list.filter(s => !s.Link_KK);
+        case 'no_sp_form': return list.filter(s => !s.Link_SP || !s.Link_Formulir);
+        case 'complete': return list.filter(s => s.Link_Foto && s.Link_KK && s.Link_SP && s.Link_Formulir);
+        default: return list;
+      }
     }
 
     function renderClasses() {
@@ -1364,13 +1620,17 @@
       grid.innerHTML = uniqueClasses.map(cls => {
         const members = list.filter(s => s.Kelas === cls);
         const kkDone = members.filter(s => s.Link_KK).length;
+        const fotoDone = members.filter(s => s.Link_Foto).length;
         const isLulus = cls === 'Lulus';
         return `
           <div class="class-card ${isLulus ? 'card-lulus' : ''}" onclick="selectClass('${escapeHtml(cls)}')">
             <h4>${isLulus ? '🎓 Lulus' : escapeHtml(cls)}</h4>
             <div class="class-meta">
               <span>${members.length} santri</span>
-              <span class="kk-badge">KK: ${kkDone}/${members.length}</span>
+              <div style="display:flex; gap:4px;">
+                <span class="kk-badge">📷 ${fotoDone}</span>
+                <span class="kk-badge">KK: ${kkDone}/${members.length}</span>
+              </div>
             </div>
           </div>
         `;
@@ -1398,13 +1658,27 @@
       renderStudentList(filtered, `Hasil Pencarian "${query}"`, true);
     }
 
-    function renderStudentList(list, title, showClassMeta = false) {
+    function getDriveThumbUrl(url, size = 'w120') {
+      if (!url) return '';
+      const match = String(url).match(/[-\w]{25,}/);
+      return match && match[0] ? `https://drive.google.com/thumbnail?id=${match[0]}&sz=${size}` : '';
+    }
+
+    function getInitials(name) {
+      const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return 'S';
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function renderStudentList(rawList, title, showClassMeta = false) {
+      const list = applyDocFilter(rawList);
       document.getElementById('studentSectionTitle').textContent = title;
-      document.getElementById('studentListCount').textContent = `${list.length} anak`;
+      document.getElementById('studentListCount').textContent = `${list.length} / ${rawList.length} anak`;
       const container = document.getElementById('studentList');
 
       if (list.length === 0) {
-        container.innerHTML = `<div style="text-align:center; padding:30px; color:var(--muted);">Data santri tidak ditemukan.</div>`;
+        container.innerHTML = `<div style="text-align:center; padding:30px; color:var(--muted);">Tidak ada santri yang sesuai filter.</div>`;
         return;
       }
 
@@ -1412,23 +1686,47 @@
         const extraCount = (s.Dokumen_Lainnya_List || []).length;
         const isPi = s.Jenis_Kelamin === 'Putri';
         const isLulus = s.Kelas === 'Lulus';
+        const thumbUrl = getDriveThumbUrl(s.Link_Foto, 'w120');
+        const avatarClass = isLulus ? 'avatar-lulus' : (isPi ? 'avatar-pi' : '');
+        const avatarHtml = thumbUrl
+          ? `<div class="student-avatar ${avatarClass}"><img src="${thumbUrl}" alt="${escapeHtml(s.Nama_Lengkap)}" loading="lazy" /></div>`
+          : `<div class="student-avatar ${avatarClass}">${escapeHtml(getInitials(s.Nama_Lengkap))}</div>`;
+
         return `
           <div class="student-item ${isLulus ? 'item-lulus' : (isPi ? 'item-pi' : '')}" onclick="openStudentModal('${s.ID_Santri}')">
-            <div>
-              <div class="student-name">${escapeHtml(s.Nama_Lengkap)}</div>
-              ${showClassMeta ? `<div class="student-sub">${escapeHtml(s.Jenis_Kelamin)} &bull; ${isLulus ? '🎓 Lulus' : escapeHtml(s.Kelas)}</div>` : ''}
-              <div class="doc-pills">
-                ${isLulus && !showClassMeta ? `<span class="pill pill-lulus">🎓 Lulus</span>` : ''}
-                <span class="pill ${s.Link_KK ? 'pill-ok' : 'pill-no'}">${s.Link_KK ? '✓ KK' : 'KK'}</span>
-                <span class="pill ${s.Link_SP ? 'pill-ok' : 'pill-no'}">${s.Link_SP ? '✓ SP' : 'SP'}</span>
-                <span class="pill ${s.Link_Formulir ? 'pill-ok' : 'pill-no'}">${s.Link_Formulir ? '✓ Formulir' : 'Formulir'}</span>
-                ${extraCount > 0 ? `<span class="pill pill-extra">+${extraCount} Lainnya</span>` : ''}
+            <div class="student-left">
+              ${avatarHtml}
+              <div style="min-width:0;">
+                <div class="student-name">${escapeHtml(s.Nama_Lengkap)}</div>
+                ${showClassMeta ? `<div class="student-sub">${escapeHtml(s.Jenis_Kelamin)} &bull; ${isLulus ? '🎓 Lulus' : escapeHtml(s.Kelas)}</div>` : ''}
+                <div class="doc-pills">
+                  ${isLulus && !showClassMeta ? `<span class="pill pill-lulus">🎓 Lulus</span>` : ''}
+                  <span class="pill ${s.Link_Foto ? 'pill-ok' : 'pill-no'}">${s.Link_Foto ? '✓ Foto' : 'Foto'}</span>
+                  <span class="pill ${s.Link_KK ? 'pill-ok' : 'pill-no'}">${s.Link_KK ? '✓ KK' : 'KK'}</span>
+                  <span class="pill ${s.Link_SP ? 'pill-ok' : 'pill-no'}">${s.Link_SP ? '✓ SP' : 'SP'}</span>
+                  <span class="pill ${s.Link_Formulir ? 'pill-ok' : 'pill-no'}">${s.Link_Formulir ? '✓ Form' : 'Form'}</span>
+                  ${extraCount > 0 ? `<span class="pill pill-extra">+${extraCount}</span>` : ''}
+                </div>
               </div>
             </div>
-            <span style="color:var(--gold); font-size:22px; font-weight:800;">›</span>
+            <span style="color:var(--gold); font-size:22px; font-weight:800; flex-shrink:0;">›</span>
           </div>
         `;
       }).join('');
+    }
+
+    // ================= LIGHTBOX FOTO =================
+    function openLightbox(url, caption) {
+      const bigUrl = getDriveThumbUrl(url, 'w1000');
+      if (!bigUrl) return;
+      document.getElementById('lightboxImg').src = bigUrl;
+      document.getElementById('lightboxCaption').textContent = caption || '';
+      document.getElementById('photoLightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('photoLightbox').classList.remove('open');
+      document.getElementById('lightboxImg').src = '';
     }
 
     // ================= MODAL DETAIL & EDIT SANTRI =================
@@ -1449,6 +1747,32 @@
       document.getElementById('editStudentName').value = s.Nama_Lengkap;
       document.getElementById('editStudentGender').value = s.Jenis_Kelamin;
       document.getElementById('editStudentClass').value = s.Kelas;
+
+      // Render Kartu Foto Profil
+      const thumbUrl = getDriveThumbUrl(s.Link_Foto, 'w320');
+      const photoBg = s.Jenis_Kelamin === 'Putri' ? 'background:var(--pi-grad);' : '';
+      const photoInner = thumbUrl
+        ? `<img src="${thumbUrl}" alt="${escapeHtml(s.Nama_Lengkap)}" />`
+        : escapeHtml(getInitials(s.Nama_Lengkap));
+
+      document.getElementById('profilePhotoBox').innerHTML = `
+        <div class="profile-photo-preview" style="${photoBg}" onclick="${s.Link_Foto ? `openLightbox('${s.Link_Foto}', '${escapeHtml(s.Nama_Lengkap)}')` : ''}" title="${s.Link_Foto ? 'Ketuk untuk perbesar foto' : 'Belum ada foto'}">
+          ${photoInner}
+        </div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:13.5px; font-weight:800; color:var(--emerald-obsidian); margin-bottom:2px;">Foto Profil Santri</div>
+          <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
+            ${s.Link_Foto ? 'Ketuk foto di samping untuk memperbesar.' : 'Belum ada foto profil.'}
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <label class="btn btn-primary btn-sm" style="cursor:pointer; padding:7px 11px; font-size:11.5px;">
+              ${s.Link_Foto ? '🔄 Ganti Foto' : '📷 Unggah Foto'}
+              <input type="file" accept="image/*" class="hidden" onchange="handleMainDocFile(event, 'FOTO')" />
+            </label>
+            ${s.Link_Foto ? `<button class="btn btn-danger btn-sm" style="padding:7px 11px; font-size:11.5px;" onclick="deleteDoc('FOTO', '')">Hapus</button>` : ''}
+          </div>
+        </div>
+      `;
 
       const mainDocs = [
         { key: 'KK', label: 'Kartu Keluarga (KK)', url: s.Link_KK },
@@ -1525,7 +1849,10 @@
           })
         });
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Gagal menyimpan perubahan');
+        if (!data.ok) {
+          if (data.code === 'INVALID_PIN') return handleInvalidPin(data.error);
+          throw new Error(data.error || 'Gagal menyimpan perubahan');
+        }
 
         toggleEditStudentBox(false);
         showToast(kelas === 'Lulus' ? 'Status santri diperbarui menjadi Lulus!' : 'Data santri berhasil diperbarui!');
@@ -1536,7 +1863,7 @@
       }
     }
 
-    // ================= UNGGAH & HAPUS DOKUMEN =================
+    // ================= UNGGAH & HAPUS DOKUMEN / FOTO =================
     async function handleMainDocFile(event, docType) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1560,9 +1887,9 @@
       if (file.size > 15 * 1024 * 1024) {
         return showToast('Ukuran file terlalu besar (maks 15 MB)');
       }
-      showLoader('Mengunggah dokumen ke Google Drive...');
+      showLoader(docType === 'FOTO' ? 'Mengunggah foto profil...' : 'Mengunggah dokumen ke Google Drive...');
       try {
-        const prepared = await prepareFilePayload(file);
+        const prepared = await prepareFilePayload(file, docType === 'FOTO');
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1579,9 +1906,12 @@
           })
         });
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Gagal mengunggah');
+        if (!data.ok) {
+          if (data.code === 'INVALID_PIN') return handleInvalidPin(data.error);
+          throw new Error(data.error || 'Gagal mengunggah');
+        }
 
-        showToast('Dokumen berhasil disimpan!');
+        showToast(docType === 'FOTO' ? 'Foto profil berhasil disimpan!' : 'Dokumen berhasil disimpan!');
         await fetchStudents(state.pin, true);
       } catch (err) {
         showToast('Error: ' + err.message);
@@ -1589,7 +1919,7 @@
       }
     }
 
-    function prepareFilePayload(file) {
+    function prepareFilePayload(file, isProfilePhoto = false) {
       return new Promise((resolve, reject) => {
         if (!file.type.startsWith('image/')) {
           const reader = new FileReader();
@@ -1606,7 +1936,8 @@
         const url = URL.createObjectURL(file);
         img.onload = () => {
           URL.revokeObjectURL(url);
-          const MAX_DIM = 1600;
+          const MAX_DIM = isProfilePhoto ? 600 : 1600;
+          const QUALITY = isProfilePhoto ? 0.75 : 0.82;
           let { width, height } = img;
           if (width > MAX_DIM || height > MAX_DIM) {
             if (width > height) {
@@ -1622,7 +1953,7 @@
           canvas.height = height;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          const dataUrl = canvas.toDataURL('image/jpeg', QUALITY);
           resolve({
             fileName: file.name.replace(/\.[^.]+$/, '') + '.jpg',
             mimeType: 'image/jpeg',
@@ -1636,7 +1967,7 @@
 
     async function deleteDoc(docType, docId) {
       if (!confirm('Hapus berkas ini dari aplikasi dan pindahkan ke Sampah Google Drive?')) return;
-      showLoader('Menghapus dokumen...');
+      showLoader('Menghapus berkas...');
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
@@ -1651,8 +1982,11 @@
           })
         });
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Gagal menghapus dokumen');
-        showToast('Dokumen dihapus & dicatat di Log');
+        if (!data.ok) {
+          if (data.code === 'INVALID_PIN') return handleInvalidPin(data.error);
+          throw new Error(data.error || 'Gagal menghapus berkas');
+        }
+        showToast('Berkas dihapus & dicatat di Log');
         await fetchStudents(state.pin, true);
       } catch (err) {
         showToast('Error: ' + err.message);
@@ -1665,6 +1999,9 @@
       if (!s) return;
       if (!confirm(`Yakin ingin menghapus data "${s.Nama_Lengkap}" beserta seluruh berkasnya?`)) return;
 
+      const adminPin = prompt('Masukkan Sandi Master Admin untuk mengonfirmasi penghapusan santri:');
+      if (!adminPin) return;
+
       showLoader('Menghapus data santri...');
       try {
         const res = await fetch(API_URL, {
@@ -1674,11 +2011,15 @@
             pin: state.pin,
             operator: state.operator,
             action: 'deleteStudent',
-            idSantri: state.activeStudentId
+            idSantri: state.activeStudentId,
+            adminPin: adminPin.trim()
           })
         });
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Gagal menghapus santri');
+        if (!data.ok) {
+          if (data.code === 'INVALID_PIN') return handleInvalidPin(data.error);
+          throw new Error(data.error || 'Gagal menghapus santri');
+        }
 
         state.activeStudentId = null;
         closeModal('studentModal');
@@ -1689,6 +2030,46 @@
         hideLoader();
       }
     }
+
+    // ================= UBAH SANDI (KHUSUS ADMIN) =================
+    function openChangePinModal() {
+      document.getElementById('inputAdminPin').value = '';
+      document.getElementById('inputNewPin').value = '';
+      document.getElementById('changePinModal').classList.add('open');
+    }
+
+    document.getElementById('changePinForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const adminPin = document.getElementById('inputAdminPin').value.trim();
+      const newPin = document.getElementById('inputNewPin').value.trim();
+      if (!adminPin) return showToast('Masukkan Sandi Master Admin');
+      if (newPin.length < 4) return showToast('Sandi baru minimal 4 karakter');
+
+      showLoader('Memperbarui sandi pengurus...');
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'changePin',
+            operator: state.operator,
+            adminPin,
+            newPin
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Gagal mengubah sandi');
+
+        state.pin = data.newPin;
+        sessionStorage.setItem('santri_pin', data.newPin);
+        closeModal('changePinModal');
+        showToast('Sandi berhasil diubah! Semua HP pengurus sekarang wajib sandi baru.');
+      } catch (err) {
+        showToast('Error: ' + err.message);
+      } finally {
+        hideLoader();
+      }
+    });
 
     // ================= TAMBAH SANTRI BARU =================
     function openAddStudentModal() {
@@ -1708,9 +2089,7 @@
       const kelas = document.getElementById('newStudentClass').value;
 
       if (!nama) return showToast('Nama santri tidak boleh kosong');
-      if (!ADDABLE_CLASSES.includes(kelas)) {
-        return showToast('Kelas tidak valid!');
-      }
+      if (!ADDABLE_CLASSES.includes(kelas)) return showToast('Kelas tidak valid!');
 
       showLoader('Menambahkan santri...');
       try {
@@ -1727,7 +2106,10 @@
           })
         });
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Gagal menambah santri');
+        if (!data.ok) {
+          if (data.code === 'INVALID_PIN') return handleInvalidPin(data.error);
+          throw new Error(data.error || 'Gagal menambah santri');
+        }
 
         document.getElementById('newStudentName').value = '';
         closeModal('addStudentModal');
@@ -1825,7 +2207,10 @@
           })
         });
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Gagal memproses data');
+        if (!data.ok) {
+          if (data.code === 'INVALID_PIN') return handleInvalidPin(data.error);
+          throw new Error(data.error || 'Gagal memproses data');
+        }
 
         closeModal('promoteModal');
         showToast(toClass === 'Lulus' ? `${data.count} santri dinyatakan Lulus!` : `${data.count} santri naik ke ${toClass}!`);
@@ -1836,7 +2221,7 @@
       }
     }
 
-    // ================= RIWAYAT LOG AKTIVITAS =================
+    // ================= RIWAYAT LOG AKTIVITAS (100 TERBARU) =================
     async function openLogModal() {
       document.getElementById('logModal').classList.add('open');
       const container = document.getElementById('logListContainer');
@@ -1845,7 +2230,13 @@
       try {
         const res = await fetch(`${API_URL}?pin=${encodeURIComponent(state.pin)}&mode=logs`);
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Gagal memuat log');
+        if (!data.ok) {
+          if (data.code === 'INVALID_PIN') {
+            closeModal('logModal');
+            return handleInvalidPin(data.error);
+          }
+          throw new Error(data.error || 'Gagal memuat log');
+        }
 
         const logs = data.logs || [];
         if (logs.length === 0) {
@@ -1897,7 +2288,7 @@
       el.textContent = msg;
       el.style.display = 'block';
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3500);
     }
 
     function escapeHtml(str) {
